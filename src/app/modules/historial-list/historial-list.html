@@ -1,0 +1,79 @@
+<div class="container mt-5 pt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3">Historial Médico</h2>
+    <a [routerLink]="['/historial/nuevo']" class="btn btn-primary">
+      <i class="bi bi-plus-circle me-2"></i>Nuevo Registro
+    </a>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <input type="text" class="form-control" placeholder="Buscar por mascota, diagnóstico o tratamiento..."(input)="onSearch($event)">
+        </div>
+        <div class="col-md-3">
+          <input type="date" class="form-control" (change)="onDateChange($event)">
+  </div>
+
+  <div class="col-md-4">
+    <input 
+      type="text" 
+      class="form-control" 
+      placeholder="Buscar veterinario..."
+      (input)="onVetSearch($event)"
+    >
+  </div>
+
+</div>
+
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <ng-container *ngIf="filteredExpedientes$ | async as expedientes; else loading">
+        
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Mascota</th>
+              <th scope="col">Diagnóstico</th>
+              <th scope="col">Tratamiento</th>
+              <th scope="col">Veterinario</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let exp of expedientes">
+              <td>{{ exp.id }}</td>
+              <td>{{ exp.fecha | date:'dd/MM/yyyy' }}</td> <td>{{ exp.paciente.nombre }}</td>
+              <td>{{ exp.diagnostico }}</td>
+              <td>{{ exp.tratamiento }}</td>
+              <td>{{ exp.veterinario }}</td>
+              <td>
+                <a [routerLink]="['/historial', exp.id]" class="btn btn-info btn-sm me-2">
+                  Ver
+                </a>
+                <button (click)="eliminar(exp.id)" class="btn btn-danger btn-sm">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </ng-container>
+
+      <ng-template #loading>
+        <div class="p-5 text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando expedientes...</p>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

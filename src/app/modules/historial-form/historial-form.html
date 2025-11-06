@@ -1,0 +1,110 @@
+<div class="container mt-5 pt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <form [formGroup]="expedienteForm" (ngSubmit)="onSubmit()">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h3">Nuevo Expediente</h2>
+          <div>
+            <a [routerLink]="['/historial']" class="btn btn-outline-secondary me-2">
+              Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary" [disabled]="expedienteForm.invalid">
+              Guardar Expediente
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0"><i class="bi bi-person-badge me-2"></i>Información del Paciente</h5>
+          </div>
+          <div class="card-body">
+            <p><strong>Paciente:</strong> Luna (Gato, Siamés)</p>
+            <small class="text-muted">
+              (Esto será un buscador de pacientes en el futuro)
+            </small>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0"><i class="bi bi-clipboard-pulse me-2"></i>Detalles de la Visita</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <label for="fecha" class="form-label">Fecha de Visita <span class="text-danger">*</span></label>
+                <input type="date" id="fecha" class="form-control" formControlName="fecha">
+              </div>
+
+              <div class="col-md-6">
+                <label for="veterinario" class="form-label">Veterinario Asignado <span class="text-danger">*</span></label>
+                <input type="text" id="veterinario" class="form-control" formControlName="veterinario">
+              </div>
+
+              <div class="col-12">
+                <label for="diagnostico" class="form-label">Diagnóstico Principal <span class="text-danger">*</span></label>
+                <input type="text" id="diagnostico" class="form-control" formControlName="diagnostico">
+              </div>
+
+              <div class="col-12">
+                <label for="tratamiento" class="form-label">Tratamiento Principal <span class="text-danger">*</span></label>
+                <textarea id="tratamiento" class="form-control" rows="3" formControlName="tratamiento"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0"><i class="bi bi-thermometer-half me-2"></i>Signos Vitales (Opcional)</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="peso" class="form-label">Peso (kg)</label>
+                <input type="number" id="peso" class="form-control" formControlName="peso">
+              </div>
+              <div class="col-md-6">
+                <label for="temperatura" class="form-label">Temperatura (°C)</label>
+                <input type="number" id="temperatura" class="form-control" formControlName="temperatura">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0"><i class="bi bi-journal-text me-2"></i>Notas Adicionales (Opcional)</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="sintomasReportados" class="form-label">Síntomas Reportados</label>
+                <textarea id="sintomasReportados" class="form-control" rows="2" formControlName="sintomasReportados"></textarea>
+              </div>
+              <div class="col-12">
+                <label for="planTratamiento" class="form-label">Plan de Tratamiento (Detalle)</label>
+                <textarea id="planTratamiento" class="form-control" rows="2" formControlName="planTratamiento"></textarea>
+              </div>
+              <div class="col-12">
+                <label for="medicamentosPrescritos" class="form-label">Medicamentos Prescritos</label>
+                <textarea id="medicamentosPrescritos" class="form-control" rows="2" formControlName="medicamentosPrescritos"></textarea>
+              </div>
+              <div class="col-12">
+                <label for="notasClinicas" class="form-label">Notas Clínicas Internas</label>
+                <textarea id="notasClinicas" class="form-control" rows="2" formControlName="notasClinicas"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
